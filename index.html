@@ -78,20 +78,22 @@ document.getElementById('formDomus').addEventListener('submit', async function(e
       method: 'POST',
       headers: {
         'apikey': KEY_SB,
-        'Authorization': 'Bearer ' + KEY_SB,
         'Content-Type': 'application/json',
         'Prefer': 'return=minimal'
       },
       body: JSON.stringify({ nome: nome, email: email, pontos: 10 })
     });
 
-    if (!resp.ok) throw new Error('Falha no envio');
+    if (!resp.ok) {
+      const txt = await resp.text();
+      throw new Error(txt || 'Falha no envio');
+    }
 
-    document.getElementById('nomeUser').textContent = nome.split(' ')[0];
+    document.getElementById('nomeUser').textContent = nome.split(' ');
     document.getElementById('tela-cadastro').style.display = 'none';
     document.getElementById('tela-obrigado').style.display = 'block';
   } catch (err) {
-    erro.textContent = 'Não foi possível salvar agora. Verifique sua internet e tente novamente.';
+    erro.textContent = 'Erro: ' + err.message;
     erro.style.display = 'block';
     btn.disabled = false;
     btn.textContent = 'Garantir minha vaga (+10 pts)';
