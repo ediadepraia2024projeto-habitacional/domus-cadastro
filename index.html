@@ -60,7 +60,6 @@
 
 <script>
 const URL_SB = 'https://supabase.co';
-const KEY_SB = 'sb_publishable_1vcd5EaTZGbE88dWN305Cw_9y_2Ylhs';
 
 document.getElementById('formDomus').addEventListener('submit', async function(e) {
   e.preventDefault();
@@ -76,11 +75,7 @@ document.getElementById('formDomus').addEventListener('submit', async function(e
   try {
     const resp = await fetch(URL_SB, {
       method: 'POST',
-      headers: {
-        'apikey': KEY_SB,
-        'Content-Type': 'application/json',
-        'Prefer': 'return=minimal'
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ nome: nome, email: email, pontos: 10 })
     });
 
