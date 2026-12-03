@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DOMUS — O caminho para o seu lar</title>
-<script src="https://jsdelivr.net"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   body { font-family: sans-serif; background: #F7F4EE; color: #163026; margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
   .box { background: #FFF; max-width: 440px; width: 100%; padding: 30px 24px; border-radius: 18px; border: 1px solid #E3DDD1; box-shadow: 0 10px 25px rgba(0,0,0,0.06); }
@@ -60,7 +60,7 @@
 </div>
 
 <script>
-const sb = window.supabase.createClient('https://supabase.co', 'sb_publishable_1vcd5EaTZGbE88dWN305Cw_9y_2Ylhs');
+const sb = window.supabase.createClient('https://hglnmsdrdgyhkueoydrz.supabase.co', 'sb_publishable_1vcd5EaTZGbE88dWN305Cw_9y_2Ylhs');
 
 document.getElementById('formDomus').addEventListener('submit', async function(e) {
   e.preventDefault();
