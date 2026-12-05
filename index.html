@@ -1,92 +1,1332 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DOMUS — O caminho para o seu lar</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-  body { font-family: sans-serif; background: #F7F4EE; color: #163026; margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
-  .box { background: #FFF; max-width: 440px; width: 100%; padding: 30px 24px; border-radius: 18px; border: 1px solid #E3DDD1; box-shadow: 0 10px 25px rgba(0,0,0,0.06); }
-  .brand { font-weight: 800; font-size: 1.3rem; letter-spacing: 1px; color: #163026; margin-bottom: 4px; }
-  .tag { color: #D96B27; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; margin-bottom: 14px; display: block; }
-  h1 { font-size: 1.65rem; line-height: 1.2; margin: 0 0 12px; }
-  p { color: #4A6358; font-size: 0.95rem; line-height: 1.5; margin: 0 0 20px; }
-  label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; }
-  input[type="text"], input[type="email"] { width: 100%; padding: 13px; margin-bottom: 14px; border: 1.5px solid #E3DDD1; border-radius: 10px; font-size: 1rem; box-sizing: border-box; }
-  .lgpd { display: flex; gap: 8px; font-size: 0.78rem; color: #4A6358; margin-bottom: 18px; align-items: flex-start; }
-  button { width: 100%; padding: 15px; background: #D96B27; color: #FFF; border: none; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
-  button:disabled { opacity: 0.6; }
-  .erro { color: #A51D13; background: #FCE8E6; padding: 10px; border-radius: 8px; font-size: 0.85rem; margin-top: 12px; display: none; text-align: center; }
-  #tela-obrigado { display: none; text-align: center; }
-  .badge-pts { background: #E8EFEA; color: #163026; padding: 8px 14px; border-radius: 20px; font-weight: 700; display: inline-block; margin-bottom: 16px; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOMUS — O caminho para o seu lar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg-cream: #F7F4EE;
+      --text-green: #163026;
+      --text-muted: #4A5D54;
+      --accent-orange: #D96B27;
+      --accent-orange-hover: #C05A1B;
+      --card-white: #FFFFFF;
+      --border-sand: #E3DDD1;
+      --badge-green-bg: #E6EFEA;
+      --badge-orange-bg: #FBECE3;
+      --danger: #B91C1C;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-green);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Fraunces', Georgia, serif;
+      color: var(--text-green);
+      line-height: 1.2;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Header / Navbar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-sand);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      color: var(--text-green);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--text-green);
+      color: var(--bg-cream);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .btn-outline-sm {
+      background: var(--card-white);
+      color: var(--text-green);
+      border: 1px solid var(--border-sand);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-outline-sm:hover {
+      border-color: var(--text-green);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-white);
+      border: 1px solid var(--border-sand);
+      border-radius: 18px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(22, 48, 38, 0.04);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--badge-green-bg);
+      color: var(--text-green);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pill-orange {
+      background: var(--badge-orange-bg);
+      color: var(--accent-orange);
+    }
+
+    .hero-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-green);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border-sand);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-green);
+      background: #FCFBF8;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent-orange);
+      background: #FFFFFF;
+    }
+
+    input[readonly] {
+      background: #F1EDE4;
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 14px 0 18px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent-orange);
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent-orange);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-orange-hover);
+    }
+
+    .btn-primary:disabled {
+      background: #C9C1B3;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: var(--text-green);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Tabs on Landing */
+    .auth-switch {
+      text-align: center;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-sand);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--accent-orange);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: underline;
+      font-family: inherit;
+    }
+
+    /* Scoreboard */
+    .score-hero {
+      background: var(--text-green);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .score-hero .label-top {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #B8C9C1;
+      font-weight: 600;
+    }
+
+    .score-number {
+      font-family: 'Fraunces', serif;
+      font-size: 2.75rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin: 4px 0 10px;
+      line-height: 1.1;
+    }
+
+    .score-number span {
+      font-size: 1.1rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      color: #F3B38B;
+    }
+
+    .tier-badge {
+      display: inline-block;
+      background: rgba(217, 107, 39, 0.22);
+      border: 1px solid rgba(217, 107, 39, 0.55);
+      color: #FFD7BE;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Mission Cards */
+    .mission-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .mission-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .pts-tag {
+      background: var(--badge-orange-bg);
+      color: var(--accent-orange);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pts-tag.done {
+      background: var(--badge-green-bg);
+      color: var(--text-green);
+    }
+
+    .mission-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* Invite Box */
+    .invite-box {
+      background: var(--bg-cream);
+      border: 1.5px dashed var(--accent-orange);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .invite-link-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .invite-link-row input {
+      font-size: 0.82rem;
+      padding: 10px;
+    }
+
+    /* Monetization Vitrine */
+    .vitrine-card {
+      border: 1.5px solid #E2C8B5;
+      background: linear-gradient(180deg, #FFFDF9 0%, #FBF6EE 100%);
+    }
+
+    .vitrine-img {
+      width: 100%;
+      max-height: 210px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border-sand);
+    }
+
+    /* Ad Banner Container */
+    .ad-slot {
+      background: #F1EDE4;
+      border: 1px dashed #CFC7B8;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+      text-align: center;
+      min-height: 60px;
+      overflow: hidden;
+    }
+
+    .ad-label {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7D8781;
+      margin-bottom: 6px;
+    }
+
+    /* Admin Panel */
+    .admin-panel {
+      border: 2px solid var(--accent-orange);
+      background: #FFF9F5;
+    }
+
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    /* Alerts & Toasts */
+    .alert {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-success {
+      background: var(--badge-green-bg);
+      color: var(--text-green);
+      border: 1px solid #B7D1C3;
+    }
+
+    .alert-error {
+      background: #FEE2E2;
+      color: var(--danger);
+      border: 1px solid #FCA5A5;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 24px;
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🏠</div>
+        <span>DOMUS</span>
+      </div>
+      <div id="topbarActions">
+        <button class="btn-outline-sm" id="btnShowLogin">Já tenho cadastro</button>
+        <button class="btn-outline-sm hidden" id="btnLogout">Sair</button>
+      </div>
+    </header>
 
-<div class="box">
-  <div id="tela-cadastro">
-    <div class="brand">🏠 DOMUS</div>
-    <span class="tag">Lista de Espera Habitacional</span>
-    <h1>Saia do aluguel com parcelas de meio salário mínimo.</h1>
-    <p>Garanta sua vaga na lista de espera agora e ganhe <strong>+10 pontos de fundador</strong> para o ranking semanal.</p>
+    <!-- Global Feedback Alert -->
+    <div id="globalAlert" class="alert"></div>
 
-    <form id="formDomus">
-      <label for="nome">Seu Nome Completo</label>
-      <input type="text" id="nome" placeholder="Digite seu nome" required>
+    <!-- ==================== VIEW 1: CAPTURA INICIAL & LOGIN ==================== -->
+    <main id="viewLanding">
+      <!-- Card Captura Inicial -->
+      <section class="card" id="cardCadastro">
+        <span class="pill">Lista de Espera Habitacional</span>
+        <h1 class="hero-title">Saia do aluguel com parcelas de meio salário mínimo.</h1>
+        <p class="subtitle">
+          Garanta sua vaga na lista de espera agora e ganhe <strong>+10 pontos de fundador</strong> para avançar na fila semanal.
+        </p>
 
-      <label for="email">Seu Melhor E-mail</label>
-      <input type="email" id="email" placeholder="voce@email.com" required>
+        <form id="formCadastroInicial">
+          <div class="form-group">
+            <label for="cadNome">Seu Nome Completo</label>
+            <input type="text" id="cadNome" placeholder="Ex: Maria Aparecida Silva" required />
+          </div>
 
-      <div class="lgpd">
-        <input type="checkbox" id="lgpd" required style="margin-top:3px;">
-        <label for="lgpd" style="font-weight:400; margin:0;">Concordo em participar da lista DOMUS e receber comunicados sobre o projeto e benefícios (LGPD).</label>
+          <div class="form-group">
+            <label for="cadEmail">Seu Melhor E-mail</label>
+            <input type="email" id="cadEmail" placeholder="seuemail@exemplo.com" required />
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="cadLgpd" required />
+            <label for="cadLgpd" style="font-weight:400; margin:0;">
+              Concordo em participar da lista DOMUS e receber comunicados sobre o projeto habitacional e benefícios (LGPD).
+            </label>
+          </div>
+
+          <button type="submit" class="btn-primary" id="btnSubmitCadastro">
+            Garantir minha vaga (+10 pts)
+          </button>
+        </form>
+
+        <div class="auth-switch">
+          Já se cadastrou antes? <button type="button" class="link-btn" id="linkParaLogin">Acessar meu Painel</button>
+        </div>
+      </section>
+
+      <!-- Card Confirmação Pós-Cadastro Inicial -->
+      <section class="card hidden" id="cardPosCadastro">
+        <span class="pill pill-orange">🎉 +10 Pontos Garantidos!</span>
+        <h2 class="hero-title" id="posCadastroTitulo">Cadastro Confirmado!</h2>
+        <p class="subtitle">
+          Sua vaga na fila de espera já está registrada com segurança.
+        </p>
+        <p style="font-size:0.92rem; margin-bottom:16px;">
+          <strong>Próximo passo:</strong> Enviamos um <strong>link mágico de acesso</strong> para o seu e-mail (<span id="posCadastroEmail" style="font-weight:600;"></span>). Abra seu e-mail e toque no link para entrar no seu painel e ganhar <strong>+50 pontos</strong> ao completar seu perfil!
+        </p>
+        <button type="button" class="btn-outline-sm" style="width:100%; padding:12px;" id="btnReenviarLinkPos">
+          Reenviar link de acesso por e-mail
+        </button>
+      </section>
+
+      <!-- Card Login via Magic Link -->
+      <section class="card hidden" id="cardLoginMagic">
+        <span class="pill">Acesso ao Painel DOMUS</span>
+        <h2 class="hero-title">Entrar sem senha</h2>
+        <p class="subtitle">
+          Digite o e-mail que você usou no cadastro. Enviaremos um link direto e seguro para abrir seu painel de pontos.
+        </p>
+
+        <form id="formMagicLink">
+          <div class="form-group">
+            <label for="loginEmail">Seu E-mail Cadastrado</label>
+            <input type="email" id="loginEmail" placeholder="seuemail@exemplo.com" required />
+          </div>
+          <button type="submit" class="btn-primary" id="btnEnviarMagicLink">
+            Enviar link de acesso no e-mail
+          </button>
+        </form>
+
+        <div class="auth-switch">
+          Ainda não está na lista? <button type="button" class="link-btn" id="linkParaCadastro">Fazer cadastro (+10 pts)</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== VIEW 2: PAINEL DO USUÁRIO ==================== -->
+    <main id="viewDashboard" class="hidden">
+      <!-- Placar Principal -->
+      <section class="score-hero">
+        <div class="label-top">Olá, <span id="dashNome">Participante</span></div>
+        <div class="score-number"><span id="dashPontos" style="font-size:2.75rem; color:#FFF; font-family:'Fraunces',serif;">10</span> <span>pontos</span></div>
+        <div class="tier-badge" id="dashFaixaFila">🏅 Você está entre os 1.000 primeiros da fila</div>
+      </section>
+
+      <!-- Botão Secreto Admin (Aparece SOMENTE para ediadepraia2024@gmail.com) -->
+      <div id="adminToggleWrapper" class="hidden" style="margin-bottom:16px;">
+        <button type="button" class="btn-secondary" id="btnToggleAdmin" style="background:#D96B27;">
+          ⚙️ Abrir Painel Admin (Gerenciar Anúncios e Links)
+        </button>
       </div>
 
-      <button type="submit" id="btn">Garantir minha vaga (+10 pts)</button>
-      <div id="msgErro" class="erro"></div>
-    </form>
+      <!-- ==================== PAINEL ADMIN SECRETO ==================== -->
+      <section class="card admin-panel hidden" id="sectionAdminPanel">
+        <div class="admin-header">
+          <div>
+            <span class="pill pill-orange" style="margin-bottom:4px;">Modo Administrador</span>
+            <h2 style="font-size:1.25rem;">Monetização & Parceiros</h2>
+          </div>
+          <button type="button" class="btn-outline-sm" id="btnFecharAdmin">Fechar</button>
+        </div>
+        <p class="mission-desc">Altere abaixo os links de afiliado (Shopee/Bancos), o parceiro da missão semanal ou cole scripts de anúncios (Monetag/Adsterra).</p>
+
+        <form id="formAdminConfig">
+          <h3 style="font-size:1rem; margin:12px 0 8px; color:var(--accent-orange);">1. Vitrine "Achadinhos / Oportunidade"</h3>
+          <div class="form-group">
+            <label for="admVitrineTitulo">Título da Vitrine</label>
+            <input type="text" id="admVitrineTitulo" required />
+          </div>
+          <div class="form-group">
+            <label for="admVitrineDesc">Descrição Curta</label>
+            <textarea id="admVitrineDesc" rows="2" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="admVitrineImg">URL da Imagem (Opcional - cole link da foto)</label>
+            <input type="url" id="admVitrineImg" placeholder="https://..." />
+          </div>
+          <div class="form-group">
+            <label for="admVitrineLink">Link de Afiliado (Shopee, Banco, etc.)</label>
+            <input type="url" id="admVitrineLink" required />
+          </div>
+          <div class="form-group">
+            <label for="admVitrineBotao">Texto do Botão</label>
+            <input type="text" id="admVitrineBotao" required />
+          </div>
+
+          <h3 style="font-size:1rem; margin:18px 0 8px; color:var(--accent-orange);">2. Missão Parceiro (+5 pts / semana)</h3>
+          <div class="form-group">
+            <label for="admParceiroTitulo">Título do Parceiro</label>
+            <input type="text" id="admParceiroTitulo" required />
+          </div>
+          <div class="form-group">
+            <label for="admParceiroDesc">Descrição da Missão</label>
+            <textarea id="admParceiroDesc" rows="2" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="admParceiroLink">Link do Parceiro</label>
+            <input type="url" id="admParceiroLink" required />
+          </div>
+
+          <h3 style="font-size:1rem; margin:18px 0 8px; color:var(--accent-orange);">3. Espaço Banner / Rede de Anúncios</h3>
+          <div class="form-group">
+            <label for="admBannerHtml">Código HTML/Script do Banner (Monetag, Adsterra, etc.)</label>
+            <textarea id="admBannerHtml" rows="3" placeholder="Cole aqui o código HTML do banner ou deixe vazio para ocultar"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" id="btnSalvarAdmin">
+            Salvar Alterações no Site
+          </button>
+        </form>
+      </section>
+
+      <!-- 1. Check-in Diário (+1 pt) & Check-in Semanal (+10 pts) -->
+      <section class="card">
+        <div class="mission-header">
+          <h2 class="mission-title">Presença Diária</h2>
+          <span class="pts-tag" id="tagLoginDiario">+1 pt / dia</span>
+        </div>
+        <p class="mission-desc" id="descLoginDiario">
+          Confirme sua presença hoje para somar +1 ponto na sua pontuação geral.
+        </p>
+        <button type="button" class="btn-secondary" id="btnLoginDiario">
+          Marcar presença de hoje (+1 pt)
+        </button>
+      </section>
+
+      <section class="card">
+        <div class="mission-header">
+          <h2 class="mission-title">Check-in Semanal</h2>
+          <span class="pts-tag" id="tagCheckinSemanal">+10 pts / semana</span>
+        </div>
+        <p class="mission-desc" id="descCheckinSemanal">
+          Mantenha sua vaga ativa toda semana para ganhar <strong>+10 pontos</strong> e liberar <strong>1 convite qualificado</strong>.
+        </p>
+        <button type="button" class="btn-primary" id="btnCheckinSemanal">
+          Fazer Check-in Semanal (+10 pts)
+        </button>
+      </section>
+
+      <!-- 2. Completar Perfil (+50 pts - 1x) -->
+      <section class="card" id="cardCompletarPerfil">
+        <div class="mission-header">
+          <h2 class="mission-title">Completar Perfil Habitacional</h2>
+          <span class="pts-tag" id="tagPerfil">+50 pts (1x)</span>
+        </div>
+        <p class="mission-desc" id="descPerfil">
+          Preencha seus dados de contato e região de interesse para liberar +50 pontos imediatos.
+        </p>
+
+        <form id="formPerfil">
+          <div class="form-group">
+            <label for="perfWhatsapp">WhatsApp com DDD</label>
+            <input type="tel" id="perfWhatsapp" placeholder="(13) 99999-9999" required />
+          </div>
+
+          <div class="form-group">
+            <label for="perfCidade">Cidade de Interesse</label>
+            <input type="text" id="perfCidade" placeholder="Ex: Praia Grande - SP" required />
+          </div>
+
+          <div class="form-group">
+            <label for="perfBairro">Bairro de Preferência</label>
+            <input type="text" id="perfBairro" placeholder="Ex: Boqueirão, Ocian, Caiçara..." required />
+          </div>
+
+          <div class="form-group">
+            <label>Faixa de Parcela / Renda do Programa</label>
+            <input type="text" value="½ salário mínimo (Fixo)" readonly />
+          </div>
+
+          <div class="form-group">
+            <label>Tipologia do Imóvel</label>
+            <input type="text" value="Conforme disponibilidade local" readonly />
+          </div>
+
+          <button type="submit" class="btn-primary" id="btnSalvarPerfil">
+            Salvar Perfil e Resgatar +50 pts
+          </button>
+        </form>
+      </section>
+
+      <!-- 3. Indicação Qualificada (+20 pts) -->
+      <section class="card">
+        <div class="mission-header">
+          <h2 class="mission-title">Indicação Qualificada</h2>
+          <span class="pts-tag">+20 pts / indicado</span>
+        </div>
+        <p class="mission-desc">
+          A cada <strong>Check-in Semanal</strong> você ganha direito a <strong>1 convite válido</strong>. Quando seu indicado confirmar o cadastro pelo link, você ganha +20 pontos.
+        </p>
+
+        <div class="invite-box">
+          <div style="font-size:0.88rem; font-weight:700;">
+            Convites disponíveis agora: <span id="dashConvites" style="color:var(--accent-orange); font-size:1.05rem;">0</span>
+          </div>
+          <div id="inviteAreaAtiva" class="hidden">
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">
+              Compartilhe seu link exclusivo abaixo:
+            </p>
+            <div class="invite-link-row">
+              <input type="text" id="inputLinkIndicacao" readonly />
+              <button type="button" class="btn-secondary" style="width:auto; padding:0 14px;" id="btnCopiarIndicacao">
+                Copiar
+              </button>
+            </div>
+          </div>
+          <p id="inviteAreaBloqueada" style="font-size:0.8rem; color:var(--text-muted); margin-top:6px;">
+            Faça seu <strong>Check-in Semanal</strong> acima para liberar seu convite desta semana.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. Missão Parceiro (+5 pts / semana) -->
+      <section class="card">
+        <div class="mission-header">
+          <h2 class="mission-title" id="uiParceiroTitulo">Conheça nosso Parceiro Oficial</h2>
+          <span class="pts-tag" id="tagMissaoParceiro">+5 pts / semana</span>
+        </div>
+        <p class="mission-desc" id="uiParceiroDesc">
+          Visite a página do nosso parceiro e ganhe +5 pontos na sua pontuação semanal.
+        </p>
+        <button type="button" class="btn-secondary" id="btnMissaoParceiro">
+          Visitar Parceiro e Ganhar +5 pts
+        </button>
+      </section>
+
+      <!-- 5. Vitrine Achadinhos da Semana / Oportunidade (Sem incentivo pago por clique) -->
+      <section class="card vitrine-card">
+        <span class="pill pill-orange">Achadinhos da Semana • Oportunidade</span>
+        <img id="uiVitrineImg" class="vitrine-img hidden" alt="Oportunidade da semana" />
+        <h2 class="mission-title" id="uiVitrineTitulo" style="margin-bottom:8px;">Achadinhos da Semana para o seu Lar</h2>
+        <p class="mission-desc" id="uiVitrineDesc">
+          Seleção especial de itens e oportunidades financeiras para ajudar no seu planejamento.
+        </p>
+        <a id="uiVitrineLink" href="https://shopee.com.br" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration:none;">
+          Ver Oportunidade
+        </a>
+      </section>
+
+      <!-- 6. Espaço Banner / Rede de Anúncios -->
+      <div id="adBannerWrapper" class="ad-slot hidden">
+        <span class="ad-label">Publicidade</span>
+        <div id="adBannerContent"></div>
+      </div>
+    </main>
+
+    <footer class="footer-note">
+      DOMUS — Plataforma Habitacional • Seus dados estão protegidos conforme a LGPD.
+    </footer>
   </div>
 
-  <div id="tela-obrigado">
-    <div class="brand">🏠 DOMUS</div>
-    <span class="badge-pts">🎉 +10 Pontos Garantidos!</span>
-    <h1>Cadastro Confirmado, <span id="nomeUser"></span>!</h1>
-    <p>Sua vaga na fila de espera já está registrada com segurança.</p>
-    <p style="background:#F7F4EE; padding:14px; border-radius:10px; font-size:0.88rem;">
-      <strong>Próximo passo:</strong> Fique de olho no seu e-mail! Em breve enviaremos o link de acesso ao painel completo onde você poderá completar seu perfil (<strong>+50 pts</strong>) e fazer check-in semanal (<strong>+30 pts</strong>).
-    </p>
-  </div>
-</div>
+  <script>
+    // ==================== CONFIGURAÇÃO SUPABASE ====================
+    const SUPABASE_URL = "https://epqdfwvhvunxnttuyjbd.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_1vcd5EaTZGbE88dWN305Cw_9y_2Ylhs";
+    const ADMIN_EMAIL = "ediadepraia2024@gmail.com";
+    const SITE_URL = "https://domus-cadastro.pages.dev";
 
-<script>
-const sb = window.supabase.createClient('https://hglnmsdrdgyhkueoydrz.supabase.co', 'sb_publishable_1vcd5EaTZGbE88dWN305Cw_9y_2Ylhs');
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-document.getElementById('formDomus').addEventListener('submit', async function(e) {
-  e.preventDefault();
-  const btn = document.getElementById('btn');
-  const erro = document.getElementById('msgErro');
-  const nome = document.getElementById('nome').value.trim();
-  const email = document.getElementById('email').value.trim();
+    // Captura código de indicação na URL (?ref=XXXXXX) se existir
+    const urlParams = new URLSearchParams(window.location.search);
+    const refParam = urlParams.get("ref");
+    if (refParam) {
+      localStorage.setItem("domus_ref_code", refParam.trim().toUpperCase());
+    }
 
-  btn.disabled = true;
-  btn.textContent = 'Confirmando vaga...';
-  erro.style.display = 'none';
+    let currentUser = null;
+    let userProfile = null;
+    let monetizacaoConfig = null;
 
-  const { error } = await sb.from('inscritos').insert([{ nome: nome, email: email, pontos: 10 }]);
+    // ==================== UTILITÁRIOS DE UI ====================
+    function showAlert(msg, type = "success") {
+      const el = document.getElementById("globalAlert");
+      el.textContent = msg;
+      el.className = `alert show alert-${type}`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(() => {
+        el.classList.remove("show");
+      }, 6500);
+    }
 
-  if (error) {
-    erro.textContent = 'Erro: ' + error.message;
-    erro.style.display = 'block';
-    btn.disabled = false;
-    btn.textContent = 'Garantir minha vaga (+10 pts)';
-  } else {
-    document.getElementById('nomeUser').textContent = nome.split(' ')[0];
-    document.getElementById('tela-cadastro').style.display = 'none';
-    document.getElementById('tela-obrigado').style.display = 'block';
-  }
-});
-</script>
+    function calcularFaixaFila(pontos) {
+      if (pontos >= 150) return "🏆 Você está entre os 100 primeiros da fila";
+      if (pontos >= 70) return "🥇 Você está entre os 500 primeiros da fila";
+      return "🏅 Você está entre os 1.000 primeiros da fila";
+    }
 
+    function horasDesde(isoDate) {
+      if (!isoDate) return 99999;
+      return (Date.now() - new Date(isoDate).getTime()) / (1000 * 60 * 60);
+    }
+
+    function diasDesde(isoDate) {
+      return horasDesde(isoDate) / 24;
+    }
+
+    // ==================== NAVEGAÇÃO LANDING ====================
+    const viewLanding = document.getElementById("viewLanding");
+    const viewDashboard = document.getElementById("viewDashboard");
+    const cardCadastro = document.getElementById("cardCadastro");
+    const cardPosCadastro = document.getElementById("cardPosCadastro");
+    const cardLoginMagic = document.getElementById("cardLoginMagic");
+    const btnShowLogin = document.getElementById("btnShowLogin");
+    const btnLogout = document.getElementById("btnLogout");
+
+    function mostrarTelaLogin() {
+      cardCadastro.classList.add("hidden");
+      cardPosCadastro.classList.add("hidden");
+      cardLoginMagic.classList.remove("hidden");
+    }
+
+    function mostrarTelaCadastro() {
+      cardLoginMagic.classList.add("hidden");
+      cardPosCadastro.classList.add("hidden");
+      cardCadastro.classList.remove("hidden");
+    }
+
+    btnShowLogin.addEventListener("click", mostrarTelaLogin);
+    document.getElementById("linkParaLogin").addEventListener("click", mostrarTelaLogin);
+    document.getElementById("linkParaCadastro").addEventListener("click", mostrarTelaCadastro);
+
+    // ==================== ENVIO MAGIC LINK ====================
+    async function enviarMagicLink(email) {
+      const { error } = await sb.auth.signInWithOtp({
+        email: email,
+        options: {
+          emailRedirectTo: SITE_URL
+        }
+      });
+      return error;
+    }
+
+    // Formulário Cadastro Inicial (+10 pts na tabela 'inscritos' + disparo do Magic Link)
+    document.getElementById("formCadastroInicial").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btnSubmitCadastro");
+      const nome = document.getElementById("cadNome").value.trim();
+      const email = document.getElementById("cadEmail").value.trim().toLowerCase();
+
+      btn.disabled = true;
+      btn.textContent = "Registrando sua vaga...";
+
+      try {
+        // Verifica se já está em 'inscritos' para evitar duplicidade
+        const { data: existente } = await sb
+          .from("inscritos")
+          .select("email")
+          .eq("email", email)
+          .maybeSingle();
+
+        if (!existente) {
+          const { error: insertErr } = await sb.from("inscritos").insert([
+            { nome: nome, email: email, pontos: 10 }
+          ]);
+          if (insertErr) throw insertErr;
+        }
+
+        // Envia o Magic Link para o e-mail
+        const authErr = await enviarMagicLink(email);
+        if (authErr) throw authErr;
+
+        document.getElementById("posCadastroTitulo").textContent = `Cadastro Confirmado, ${nome.split(" ")[0]}!`;
+        document.getElementById("posCadastroEmail").textContent = email;
+        localStorage.setItem("domus_pending_name", nome);
+        localStorage.setItem("domus_pending_email", email);
+
+        cardCadastro.classList.add("hidden");
+        cardPosCadastro.classList.remove("hidden");
+      } catch (err) {
+        showAlert("Não foi possível concluir agora: " + (err.message || "tente novamente."), "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Garantir minha vaga (+10 pts)";
+      }
+    });
+
+    document.getElementById("btnReenviarLinkPos").addEventListener("click", async () => {
+      const email = localStorage.getItem("domus_pending_email");
+      if (!email) return;
+      const err = await enviarMagicLink(email);
+      if (err) {
+        showAlert("Erro ao reenviar: " + err.message, "error");
+      } else {
+        showAlert("Novo link de acesso enviado para " + email + "!", "success");
+      }
+    });
+
+    document.getElementById("formMagicLink").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btnEnviarMagicLink");
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+
+      btn.disabled = true;
+      btn.textContent = "Enviando link...";
+
+      const err = await enviarMagicLink(email);
+      btn.disabled = false;
+      btn.textContent = "Enviar link de acesso no e-mail";
+
+      if (err) {
+        showAlert("Erro ao enviar link: " + err.message, "error");
+      } else {
+        showAlert("Link mágico enviado! Verifique a caixa de entrada (e spam) de " + email, "success");
+      }
+    });
+
+    // ==================== CARREGAR MONETIZAÇÃO ====================
+    async function carregarMonetizacao() {
+      const { data } = await sb
+        .from("config_monetizacao")
+        .select("*")
+        .eq("id", 1)
+        .maybeSingle();
+
+      if (!data) return;
+      monetizacaoConfig = data;
+
+      // Vitrine
+      document.getElementById("uiVitrineTitulo").textContent = data.vitrine_titulo || "Achadinhos da Semana";
+      document.getElementById("uiVitrineDesc").textContent = data.vitrine_descricao || "";
+      const linkEl = document.getElementById("uiVitrineLink");
+      linkEl.href = data.vitrine_link || "https://shopee.com.br";
+      linkEl.textContent = data.vitrine_botao || "Ver Oportunidade";
+
+      const imgEl = document.getElementById("uiVitrineImg");
+      if (data.vitrine_imagem_url && data.vitrine_imagem_url.trim() !== "") {
+        imgEl.src = data.vitrine_imagem_url.trim();
+        imgEl.classList.remove("hidden");
+      } else {
+        imgEl.classList.add("hidden");
+      }
+
+      // Parceiro
+      document.getElementById("uiParceiroTitulo").textContent = data.parceiro_titulo || "Conheça nosso Parceiro Oficial";
+      document.getElementById("uiParceiroDesc").textContent = data.parceiro_descricao || "";
+
+      // Banner HTML / Scripts
+      const bannerWrap = document.getElementById("adBannerWrapper");
+      const bannerContent = document.getElementById("adBannerContent");
+      if (data.banner_html && data.banner_html.trim() !== "") {
+        bannerWrap.classList.remove("hidden");
+        bannerContent.innerHTML = data.banner_html;
+        // Executa scripts embutidos caso seja rede de anúncios (Monetag/Adsterra)
+        const scripts = bannerContent.querySelectorAll("script");
+        scripts.forEach((oldScript) => {
+          const newScript = document.createElement("script");
+          Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
+          newScript.appendChild(document.createTextNode(oldScript.innerHTML));
+          oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+      } else {
+        bannerWrap.classList.add("hidden");
+      }
+
+      // Preenche campos do Painel Admin se for o admin
+      if (currentUser && currentUser.email.toLowerCase() === ADMIN_EMAIL) {
+        document.getElementById("admVitrineTitulo").value = data.vitrine_titulo || "";
+        document.getElementById("admVitrineDesc").value = data.vitrine_descricao || "";
+        document.getElementById("admVitrineImg").value = data.vitrine_imagem_url || "";
+        document.getElementById("admVitrineLink").value = data.vitrine_link || "";
+        document.getElementById("admVitrineBotao").value = data.vitrine_botao || "";
+        document.getElementById("admParceiroTitulo").value = data.parceiro_titulo || "";
+        document.getElementById("admParceiroDesc").value = data.parceiro_descricao || "";
+        document.getElementById("admParceiroLink").value = data.parceiro_link || "";
+        document.getElementById("admBannerHtml").value = data.banner_html || "";
+      }
+    }
+
+    // ==================== PAINEL DO USUÁRIO ====================
+    async function inicializarUsuarioPainel(user) {
+      currentUser = user;
+      const email = user.email.toLowerCase();
+
+      // Busca na tabela usuarios_painel
+      let { data: perfil, error } = await sb
+        .from("usuarios_painel")
+        .select("*")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      // Primeiro acesso ao painel: sincroniza dados da tabela 'inscritos'
+      if (!perfil) {
+        const { data: inscrito } = await sb
+          .from("inscritos")
+          .select("*")
+          .eq("email", email)
+          .maybeSingle();
+
+        const nomeInicial = (inscrito && inscrito.nome) || localStorage.getItem("domus_pending_name") || email.split("@")[0];
+        const pontosIniciais = (inscrito && inscrito.pontos) ? inscrito.pontos : 10;
+        const whatsInicial = (inscrito && inscrito.whatsapp) || "";
+        const cidadeInicial = (inscrito && inscrito.cidade_estado) || "";
+        const refUsado = localStorage.getItem("domus_ref_code") || null;
+
+        const { data: novoPerfil, error: insErr } = await sb
+          .from("usuarios_painel")
+          .insert([
+            {
+              id: user.id,
+              email: email,
+              nome: nomeInicial,
+              pontos: pontosIniciais,
+              whatsapp: whatsInicial,
+              cidade: cidadeInicial,
+              indicado_por: refUsado
+            }
+          ])
+          .select()
+          .single();
+
+        if (insErr) {
+          showAlert("Erro ao carregar seu perfil: " + insErr.message, "error");
+          return;
+        }
+        perfil = novoPerfil;
+        localStorage.removeItem("domus_ref_code");
+      }
+
+      userProfile = perfil;
+      renderizarPainel();
+      await carregarMonetizacao();
+    }
+
+    function renderizarPainel() {
+      viewLanding.classList.add("hidden");
+      btnShowLogin.classList.add("hidden");
+      viewDashboard.classList.remove("hidden");
+      btnLogout.classList.remove("hidden");
+
+      // Verifica se é o Administrador
+      if (currentUser && currentUser.email.toLowerCase() === ADMIN_EMAIL) {
+        document.getElementById("adminToggleWrapper").classList.remove("hidden");
+      } else {
+        document.getElementById("adminToggleWrapper").classList.add("hidden");
+        document.getElementById("sectionAdminPanel").classList.add("hidden");
+      }
+
+      // Cabeçalho e Placar
+      const primeiroNome = (userProfile.nome || "Participante").split(" ")[0];
+      document.getElementById("dashNome").textContent = primeiroNome;
+      document.getElementById("dashPontos").textContent = userProfile.pontos;
+      document.getElementById("dashFaixaFila").textContent = calcularFaixaFila(userProfile.pontos);
+
+      // 1. Login Diário (24h)
+      const horasLogin = horasDesde(userProfile.ultimo_login_diario);
+      const btnLogin = document.getElementById("btnLoginDiario");
+      const tagLogin = document.getElementById("tagLoginDiario");
+      if (horasLogin >= 24) {
+        btnLogin.disabled = false;
+        btnLogin.textContent = "Marcar presença de hoje (+1 pt)";
+        tagLogin.textContent = "+1 pt disponível";
+        tagLogin.classList.remove("done");
+      } else {
+        const faltamH = Math.ceil(24 - horasLogin);
+        btnLogin.disabled = true;
+        btnLogin.textContent = `Presença confirmada (volta em ${faltamH}h)`;
+        tagLogin.textContent = "Concluído hoje ✓";
+        tagLogin.classList.add("done");
+      }
+
+      // 2. Check-in Semanal (7 dias)
+      const diasCheckin = diasDesde(userProfile.ultimo_checkin_semanal);
+      const btnCheckin = document.getElementById("btnCheckinSemanal");
+      const tagCheckin = document.getElementById("tagCheckinSemanal");
+      if (diasCheckin >= 7) {
+        btnCheckin.disabled = false;
+        btnCheckin.textContent = "Fazer Check-in Semanal (+10 pts)";
+        tagCheckin.textContent = "+10 pts + 1 convite";
+        tagCheckin.classList.remove("done");
+      } else {
+        const faltamD = Math.ceil(7 - diasCheckin);
+        btnCheckin.disabled = true;
+        btnCheckin.textContent = `Check-in feito (próximo em ${faltamD} dia${faltamD > 1 ? "s" : ""})`;
+        tagCheckin.textContent = "Ativo na semana ✓";
+        tagCheckin.classList.add("done");
+      }
+
+      // 3. Completar Perfil (+50 pts - 1x)
+      const btnPerfil = document.getElementById("btnSalvarPerfil");
+      const tagPerfil = document.getElementById("tagPerfil");
+      document.getElementById("perfWhatsapp").value = userProfile.whatsapp || "";
+      document.getElementById("perfCidade").value = userProfile.cidade || "";
+      document.getElementById("perfBairro").value = userProfile.bairro_interesse || "";
+
+      if (userProfile.perfil_completo) {
+        tagPerfil.textContent = "+50 pts resgatados ✓";
+        tagPerfil.classList.add("done");
+        btnPerfil.textContent = "Atualizar Dados do Perfil";
+        btnPerfil.className = "btn-secondary";
+      } else {
+        tagPerfil.textContent = "+50 pts (1x)";
+        tagPerfil.classList.remove("done");
+        btnPerfil.textContent = "Salvar Perfil e Resgatar +50 pts";
+        btnPerfil.className = "btn-primary";
+      }
+
+      // 4. Indicações Qualificadas
+      const convites = userProfile.convites_disponiveis || 0;
+      document.getElementById("dashConvites").textContent = convites;
+      const inviteAtiva = document.getElementById("inviteAreaAtiva");
+      const inviteBloq = document.getElementById("inviteAreaBloqueada");
+
+      if (convites > 0) {
+        inviteAtiva.classList.remove("hidden");
+        inviteBloq.classList.add("hidden");
+        document.getElementById("inputLinkIndicacao").value = `${SITE_URL}/?ref=${userProfile.codigo_indicacao}`;
+      } else {
+        inviteAtiva.classList.add("hidden");
+        inviteBloq.classList.remove("hidden");
+      }
+
+      // 5. Missão Parceiro (+5 pts / 7 dias)
+      const diasParceiro = diasDesde(userProfile.ultima_missao_parceiro);
+      const btnParceiro = document.getElementById("btnMissaoParceiro");
+      const tagParceiro = document.getElementById("tagMissaoParceiro");
+      if (diasParceiro >= 7) {
+        btnParceiro.disabled = false;
+        btnParceiro.textContent = "Visitar Parceiro e Ganhar +5 pts";
+        tagParceiro.textContent = "+5 pts disponível";
+        tagParceiro.classList.remove("done");
+      } else {
+        const faltamP = Math.ceil(7 - diasParceiro);
+        btnParceiro.disabled = true;
+        btnParceiro.textContent = `Missão concluída (volta em ${faltamP} dia${faltamP > 1 ? "s" : ""})`;
+        tagParceiro.textContent = "Concluído ✓";
+        tagParceiro.classList.add("done");
+      }
+    }
+
+    // ==================== AÇÕES DE PONTUAÇÃO ====================
+    // Login Diário (+1 pt)
+    document.getElementById("btnLoginDiario").addEventListener("click", async () => {
+      if (horasDesde(userProfile.ultimo_login_diario) < 24) return;
+      const novosPontos = userProfile.pontos + 1;
+      const agora = new Date().toISOString();
+
+      const { data, error } = await sb
+        .from("usuarios_painel")
+        .update({ pontos: novosPontos, ultimo_login_diario: agora })
+        .eq("id", currentUser.id)
+        .select()
+        .single();
+
+      if (!error && data) {
+        userProfile = data;
+        renderizarPainel();
+        showAlert("Presença diária confirmada! Você ganhou +1 ponto.", "success");
+      }
+    });
+
+    // Check-in Semanal (+10 pts + 1 convite)
+    document.getElementById("btnCheckinSemanal").addEventListener("click", async () => {
+      if (diasDesde(userProfile.ultimo_checkin_semanal) < 7) return;
+      const novosPontos = userProfile.pontos + 10;
+      const novosConvites = (userProfile.convites_disponiveis || 0) + 1;
+      const agora = new Date().toISOString();
+
+      const { data, error } = await sb
+        .from("usuarios_painel")
+        .update({
+          pontos: novosPontos,
+          ultimo_checkin_semanal: agora,
+          convites_disponiveis: novosConvites
+        })
+        .eq("id", currentUser.id)
+        .select()
+        .single();
+
+      if (!error && data) {
+        userProfile = data;
+        renderizarPainel();
+        showAlert("Check-in semanal realizado! +10 pontos somados e +1 convite qualificado liberado.", "success");
+      }
+    });
+
+    // Completar Perfil (+50 pts 1x)
+    document.getElementById("formPerfil").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const whatsapp = document.getElementById("perfWhatsapp").value.trim();
+      const cidade = document.getElementById("perfCidade").value.trim();
+      const bairro = document.getElementById("perfBairro").value.trim();
+
+      const jaCompletou = userProfile.perfil_completo;
+      const novosPontos = jaCompletou ? userProfile.pontos : userProfile.pontos + 50;
+
+      const { data, error } = await sb
+        .from("usuarios_painel")
+        .update({
+          whatsapp: whatsapp,
+          cidade: cidade,
+          bairro_interesse: bairro,
+          perfil_completo: true,
+          pontos: novosPontos
+        })
+        .eq("id", currentUser.id)
+        .select()
+        .single();
+
+      if (!error && data) {
+        userProfile = data;
+        renderizarPainel();
+        if (!jaCompletou) {
+          showAlert("Parabéns! Perfil completado e +50 pontos adicionados ao seu placar!", "success");
+        } else {
+          showAlert("Dados do seu perfil atualizados com sucesso!", "success");
+        }
+      }
+    });
+
+    // Copiar Link de Indicação
+    document.getElementById("btnCopiarIndicacao").addEventListener("click", () => {
+      const input = document.getElementById("inputLinkIndicacao");
+      input.select();
+      input.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(input.value);
+      showAlert("Link de convite copiado! Envie para alguém que deseja sair do aluguel.", "success");
+    });
+
+    // Missão Parceiro (+5 pts / semana)
+    document.getElementById("btnMissaoParceiro").addEventListener("click", async () => {
+      if (diasDesde(userProfile.ultima_missao_parceiro) < 7) return;
+      const urlParceiro = (monetizacaoConfig && monetizacaoConfig.parceiro_link) || "https://google.com";
+      window.open(urlParceiro, "_blank", "noopener,noreferrer");
+
+      const novosPontos = userProfile.pontos + 5;
+      const agora = new Date().toISOString();
+
+      const { data, error } = await sb
+        .from("usuarios_painel")
+        .update({ pontos: novosPontos, ultima_missao_parceiro: agora })
+        .eq("id", currentUser.id)
+        .select()
+        .single();
+
+      if (!error && data) {
+        userProfile = data;
+        renderizarPainel();
+        showAlert("Missão Parceiro concluída! +5 pontos adicionados.", "success");
+      }
+    });
+
+    // ==================== CONTROLES DO PAINEL ADMIN ====================
+    document.getElementById("btnToggleAdmin").addEventListener("click", () => {
+      document.getElementById("sectionAdminPanel").classList.toggle("hidden");
+    });
+
+    document.getElementById("btnFecharAdmin").addEventListener("click", () => {
+      document.getElementById("sectionAdminPanel").classList.add("hidden");
+    });
+
+    document.getElementById("formAdminConfig").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser || currentUser.email.toLowerCase() !== ADMIN_EMAIL) return;
+
+      const btn = document.getElementById("btnSalvarAdmin");
+      btn.disabled = true;
+      btn.textContent = "Salvando alterações...";
+
+      const payload = {
+        vitrine_titulo: document.getElementById("admVitrineTitulo").value.trim(),
+        vitrine_descricao: document.getElementById("admVitrineDesc").value.trim(),
+        vitrine_imagem_url: document.getElementById("admVitrineImg").value.trim(),
+        vitrine_link: document.getElementById("admVitrineLink").value.trim(),
+        vitrine_botao: document.getElementById("admVitrineBotao").value.trim(),
+        parceiro_titulo: document.getElementById("admParceiroTitulo").value.trim(),
+        parceiro_descricao: document.getElementById("admParceiroDesc").value.trim(),
+        parceiro_link: document.getElementById("admParceiroLink").value.trim(),
+        banner_html: document.getElementById("admBannerHtml").value,
+        atualizado_em: new Date().toISOString()
+      };
+
+      const { error } = await sb
+        .from("config_monetizacao")
+        .update(payload)
+        .eq("id", 1);
+
+      btn.disabled = false;
+      btn.textContent = "Salvar Alterações no Site";
+
+      if (error) {
+        showAlert("Erro ao salvar configurações: " + error.message, "error");
+      } else {
+        await carregarMonetizacao();
+        document.getElementById("sectionAdminPanel").classList.add("hidden");
+        showAlert("Configurações de monetização e anúncios atualizadas no site!", "success");
+      }
+    });
+
+    // ==================== LOGOUT & SESSÃO ====================
+    btnLogout.addEventListener("click", async () => {
+      await sb.auth.signOut();
+      currentUser = null;
+      userProfile = null;
+      viewDashboard.classList.add("hidden");
+      btnLogout.classList.add("hidden");
+      viewLanding.classList.remove("hidden");
+      btnShowLogin.classList.remove("hidden");
+      mostrarTelaCadastro();
+    });
+
+    // Monitora estado de autenticação (Magic Link ou sessão ativa)
+    sb.auth.onAuthStateChange((event, session) => {
+      if (session && session.user) {
+        inicializarUsuarioPainel(session.user);
+      }
+    });
+
+    // Verifica sessão ao abrir a página
+    (async function checkInitialSession() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session && session.user) {
+        await inicializarUsuarioPainel(session.user);
+      }
+    })();
+  </script>
 </body>
 </html>
