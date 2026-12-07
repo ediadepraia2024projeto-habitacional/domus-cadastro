@@ -476,9 +476,9 @@
       <!-- Card Captura Inicial -->
       <section class="card" id="cardCadastro">
         <span class="pill">Lista de Espera Habitacional</span>
-        <h1 class="hero-title">Saia do aluguel com parcelas de meio salário mínimo.</h1>
+        <h1 class="hero-title">Entre para a lista de espera gratuita da DOMUS e caminhe para sair do aluguel por mérito.</h1>
         <p class="subtitle">
-          Garanta sua vaga na lista de espera agora e ganhe <strong>+10 pontos de fundador</strong> para avançar na fila semanal.
+          Cadastro gratuito. Quanto mais pontos por mérito, mais perto você fica de ser chamado. A lista de espera não garante imóvel.
         </p>
 
         <form id="formCadastroInicial">
@@ -500,13 +500,30 @@
           </div>
 
           <button type="submit" class="btn-primary" id="btnSubmitCadastro">
-            Garantir minha vaga (+10 pts)
+            Garantir minha vaga na lista de espera
           </button>
         </form>
 
         <div class="auth-switch">
           Já se cadastrou antes? <button type="button" class="link-btn" id="linkParaLogin">Acessar meu Painel</button>
         </div>
+      </section>
+
+      <!-- Seção Como Funciona -->
+      <section class="card" id="cardComoFunciona">
+        <span class="pill">Como funciona a DOMUS</span>
+        <h2 class="hero-title">Como funciona a DOMUS</h2>
+        <ol style="margin:0 0 14px 18px; font-size:0.92rem; color:var(--text-muted);">
+          <li>Você faz um cadastro gratuito e entra na lista de espera.</li>
+          <li>Você ganha pontos por mérito: login diário, check-in semanal e indicação.</li>
+          <li>Quanto mais pontos, mais perto você fica de ser chamado.</li>
+          <li>Quando for chamado, você tem 30 dias para responder, pelo site e por e-mail. Se não responder, chamamos o próximo da fila e você continua na lista.</li>
+          <li>Na fila de espera você não paga nada. Só começa a pagar quando aderir ao programa e firmar contrato, com regras próprias e acompanhamento jurídico.</li>
+        </ol>
+        <h3 style="font-size:1rem; margin:12px 0 6px;">Quem pode participar</h3>
+        <p class="mission-desc">Qualquer pessoa com mais de 18 anos. Não precisa ter nome limpo nem comprovar renda. Apenas um cadastro por pessoa. Quem ganha Bolsa Família também pode participar.</p>
+        <p class="mission-desc"><strong>A lista não garante imóvel.</strong> É a única maneira de ser chamado pela DOMUS. É mérito, não sorte.</p>
+        <p class="mission-desc"><strong>Se você quebrar uma regra</strong> — mais de um cadastro, dados falsos, fraude nos pontos ou uso do cadastro de outra pessoa — você perde os pontos. Você será avisado, e se for comprovado que foi um erro, a situação é revertida.</p>
       </section>
 
       <!-- Card Confirmação Pós-Cadastro Inicial -->
@@ -554,7 +571,7 @@
       <section class="score-hero">
         <div class="label-top">Olá, <span id="dashNome">Participante</span></div>
         <div class="score-number"><span id="dashPontos" style="font-size:2.75rem; color:#FFF; font-family:'Fraunces',serif;">10</span> <span>pontos</span></div>
-        <div class="tier-badge" id="dashFaixaFila">🏅 Você está entre os 1.000 primeiros da fila</div>
+        <div class="tier-badge" id="dashFaixaFila">Você tem 10 pontos</div>
       </section>
 
       <!-- Botão Secreto Admin (Aparece SOMENTE para ediadepraia2024@gmail.com) -->
@@ -794,12 +811,6 @@
       }, 6500);
     }
 
-    function calcularFaixaFila(pontos) {
-      if (pontos >= 150) return "🏆 Você está entre os 100 primeiros da fila";
-      if (pontos >= 70) return "🥇 Você está entre os 500 primeiros da fila";
-      return "🏅 Você está entre os 1.000 primeiros da fila";
-    }
-
     function horasDesde(isoDate) {
       if (!isoDate) return 99999;
       return (Date.now() - new Date(isoDate).getTime()) / (1000 * 60 * 60);
@@ -885,7 +896,7 @@
         showAlert("Não foi possível concluir agora: " + (err.message || "tente novamente."), "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Garantir minha vaga (+10 pts)";
+        btn.textContent = "Garantir minha vaga na lista de espera";
       }
     });
 
@@ -1054,7 +1065,7 @@
       const primeiroNome = (userProfile.nome || "Participante").split(" ")[0];
       document.getElementById("dashNome").textContent = primeiroNome;
       document.getElementById("dashPontos").textContent = userProfile.pontos;
-      document.getElementById("dashFaixaFila").textContent = calcularFaixaFila(userProfile.pontos);
+      document.getElementById("dashFaixaFila").textContent = `Você tem ${userProfile.pontos} pontos`;
 
       // 1. Login Diário (24h)
       const horasLogin = horasDesde(userProfile.ultimo_login_diario);
